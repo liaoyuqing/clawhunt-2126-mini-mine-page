@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="card auth__head">
+    <view class="auth__title">企业认证</view>
+    <view class="auth__member" id="auth-nickname">{{nickname}}</view>
+    <t-tag id="auth-status" theme="warning" variant="light" size="small" shape="round" icon="time">
+      {{statusLabel}}
+    </t-tag>
+  </view>
+
+  <view class="card">
+    <view class="auth__row">
+      <t-button theme="primary" block bind:tap="onSubmit" id="submit-certify">提交认证申请</t-button>
+    </view>
+    <view class="auth__row">
+      <t-button theme="success" variant="outline" block bind:tap="onApprove" id="approve-certify">
+        模拟审核通过
+      </t-button>
+    </view>
+    <view class="auth__row">
+      <t-button theme="danger" variant="outline" block bind:tap="onReject" id="reject-certify">
+        模拟审核驳回
+      </t-button>
+    </view>
+    <view class="auth__hint">
+      演示说明：本工单不含认证接口，页面上的三个按钮直接驱动 mock 认证状态；审核通过后返回「我的」页，onShow 会重新拉取数据，状态变为「已认证」。
+    </view>
+  </view>
+</view>
+

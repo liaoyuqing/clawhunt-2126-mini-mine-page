@@ -1,0 +1,11 @@
+<view class="page">
+  <view class="card">
+    <view class="stub__title">{{title}}</view>
+    <view class="stub__line" id="enterprise-mode">页面模式：{{modeLabel}}</view>
+    <view class="stub__line" id="enterprise-name">企业名称：{{enterpriseName}}</view>
+    <view class="stub__line">所属行业：{{enterpriseIndustry}}</view>
+    <view class="stub__line">会员等级：{{enterpriseMemberLevel}}</view>
+    <view class="stub__line">企业角色：{{enterpriseRoleLabel}}</view>
+  </view>
+</view>
+

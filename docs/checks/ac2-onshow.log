@@ -1,0 +1,43 @@
+=== STEP0 reload the mini program so that the mock certification state is pristine
+$ simulator_refresh
+{"ok":true,"tool":"simulator_refresh","clientName":"dsh-5","result":{"success":true}}
+
+=== STEP1 open the My page as an unverified member
+$ automation_navigate --action reLaunch --url '/pages/mine/index?scenario=unverified'
+{"ok":true,"tool":"automation_navigate","clientName":"dsh-5","result":{"success":true}}
+
+=== STEP1 screenshot before certification
+$ simulator_screenshot --path docs/screenshots/ac2-step1-before.png
+{"ok":true,"tool":"simulator_screenshot","clientName":"dsh-5","result":{"success":true,"path":"E:\\AI接单\\Clawhunt\\delivery\\work\\2126\\repo\\docs\\screenshots\\ac2-step1-before.png","imageWidth":441,"imageHeight":951}}
+
+=== STEP1 page data before certification
+$ automation_evaluate
+{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"route":"pages/mine/index","label":"未认证","theme":"default","showCertify":true,"showCard":false,"role":"","ent":"","badge":0,"tab":"","postsNote":"","refreshCount":1}}}}
+
+=== STEP2 open the certification page
+$ automation_navigate --action navigateTo --url '/pkg-member/auth/index'
+{"ok":true,"tool":"automation_navigate","clientName":"dsh-5","result":{"success":true}}
+
+=== STEP2 screenshot certification page
+$ simulator_screenshot --path docs/screenshots/ac2-step2-auth-page.png
+{"ok":true,"tool":"simulator_screenshot","clientName":"dsh-5","result":{"success":true,"path":"E:\\AI接单\\Clawhunt\\delivery\\work\\2126\\repo\\docs\\screenshots\\ac2-step2-auth-page.png","imageWidth":441,"imageHeight":951}}
+
+=== STEP2 certification page status
+$ automation_evaluate
+{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"route":"pkg-member/auth/index","label":"未认证","nick":"示例会员A"}}}}
+
+=== STEP3 mock platform approval on the certification page (page handler onApprove)
+$ automation_evaluate calls page.onApprove()
+{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"route":"pkg-member/auth/index","label":"已认证"}}}}
+
+=== STEP4 go back to the My page (its onShow runs the refresh)
+$ automation_navigate --action navigateBack --delta 1
+{"ok":true,"tool":"automation_navigate","clientName":"dsh-5","result":{"success":true}}
+
+=== STEP4 page data after onShow
+$ automation_evaluate
+{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"route":"pages/mine/index","label":"已认证","theme":"success","showCertify":false,"showCard":true,"role":"企业管理员","ent":"示例产业科技（虚构）","badge":0,"tab":"","postsNote":"","refreshCount":2}}}}
+
+=== STEP4 screenshot after certification
+$ simulator_screenshot --path docs/screenshots/ac2-step3-after.png
+{"ok":true,"tool":"simulator_screenshot","clientName":"dsh-5","result":{"success":true,"path":"E:\\AI接单\\Clawhunt\\delivery\\work\\2126\\repo\\docs\\screenshots\\ac2-step3-after.png","imageWidth":441,"imageHeight":951}}

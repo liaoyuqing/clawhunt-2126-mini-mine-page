@@ -1,0 +1,7 @@
+<view class="page">
+  <view class="card">
+    <view class="stub__title">{{title}}</view>
+    <view class="stub__line" wx:for="{{lines}}" wx:key="*this">{{item}}</view>
+  </view>
+</view>
+

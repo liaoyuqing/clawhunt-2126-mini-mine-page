@@ -1,0 +1,170 @@
+.header {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 28rpx;
+}
+
+.header__avatar {
+  margin-right: 24rpx;
+}
+
+.header__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.header__name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header__name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1a1d24;
+  margin-right: 16rpx;
+}
+
+.header__job {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8a8f99;
+}
+
+.header__certify {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 100rpx;
+  border: 1rpx solid #0052d9;
+  color: #0052d9;
+  font-size: 24rpx;
+  background-color: #ffffff;
+}
+
+.reject {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 24rpx;
+  background-color: #fff4f2;
+}
+
+.reject__text {
+  margin-left: 12rpx;
+  font-size: 24rpx;
+  color: #d54941;
+  flex: 1;
+}
+
+/* Compact enterprise card. */
+.enterprise {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+}
+
+.enterprise__logo {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  background-color: #e6efff;
+  color: #0052d9;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.enterprise__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.enterprise__name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1d24;
+}
+
+.enterprise__meta {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #8a8f99;
+}
+
+.enterprise__dot {
+  margin: 0 10rpx;
+}
+
+.enterprise__role {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 100rpx;
+  background-color: #e6efff;
+  color: #0052d9;
+  font-size: 22rpx;
+}
+
+.entries {
+  padding: 8rpx 28rpx;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 104rpx;
+  border-bottom: 1rpx solid #f0f1f3;
+}
+
+.entry:last-child {
+  border-bottom: none;
+}
+
+.entry__left {
+  display: flex;
+  align-items: center;
+}
+
+.entry__label {
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  color: #1a1d24;
+}
+
+.entry__right {
+  display: flex;
+  align-items: center;
+}
+
+.entry__note {
+  margin-right: 12rpx;
+  font-size: 24rpx;
+  color: #8a8f99;
+}
+
+.guest {
+  text-align: center;
+  padding: 64rpx 40rpx;
+}
+
+.guest__title {
+  margin-top: 20rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.guest__text {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #8a8f99;
+}
+
+.guest__retry {
+  margin-top: 32rpx;
+}
+

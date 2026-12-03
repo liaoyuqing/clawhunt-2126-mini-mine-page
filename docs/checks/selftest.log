@@ -1,0 +1,5 @@
+BUILD_NPM | $ node scripts/build-npm.mjs | exit_code=0 | 2.2s
+TYPECHECK | $ npx tsc --noEmit | exit_code=0 | 3.5s
+TEST | $ npx vitest run | exit_code=0 | 6.2s
+NEGATIVE_CONTROL | $ node scripts/negative-control.mjs | exit_code=0 | 4.5s
+MUTATION_CHECK | $ node scripts/mutation-check.mjs | exit_code=0 | 17.6s

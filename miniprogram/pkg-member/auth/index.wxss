@@ -1,0 +1,22 @@
+.auth__title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.auth__member {
+  margin: 10rpx 0 16rpx;
+  font-size: 26rpx;
+  color: #8a8f99;
+}
+
+.auth__row {
+  margin-bottom: 20rpx;
+}
+
+.auth__hint {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8a8f99;
+  line-height: 1.6;
+}
+

@@ -1,0 +1,89 @@
+<view class="page">
+  <!-- Guest state: login failed, show the hint and the retry button. -->
+  <view class="card guest" wx:if="{{guest}}" id="guest-block">
+    <view class="guest__icon">
+      <t-icon name="info-circle" size="56rpx" color="#e37318" />
+    </view>
+    <view class="guest__title">登录状态已失效</view>
+    <view class="guest__text" id="guest-message">{{guestMessage}}</view>
+    <t-button theme="primary" size="medium" bind:tap="onRetry" id="retry-button" t-class="guest__retry">
+      重新加载
+    </t-button>
+  </view>
+
+  <block wx:else>
+    <!-- Header: avatar, nickname, job title and certification badge. -->
+    <view class="card header" id="header-block">
+      <view class="header__avatar">
+        <t-avatar shape="round" size="96rpx" image="{{avatarUrl}}" alt="{{nickname}}" />
+      </view>
+      <view class="header__info">
+        <view class="header__name-row">
+          <text class="header__name" id="nickname-text">{{nickname}}</text>
+          <t-tag
+            id="certification-badge"
+            theme="{{certificationTheme}}"
+            variant="{{certificationVariant}}"
+            size="small"
+            shape="round"
+            icon="{{certificationIcon}}"
+          >
+            {{certificationLabel}}
+          </t-tag>
+        </view>
+        <view class="header__job" id="job-title-text">{{jobTitle}}</view>
+      </view>
+      <view class="header__certify" wx:if="{{showCertifyButton}}" id="certify-button" bind:tap="onCertify">
+        去认证
+      </view>
+    </view>
+
+    <view class="card reject" wx:if="{{certificationRejectReason}}" id="reject-reason">
+      <t-icon name="error-circle-filled" size="32rpx" color="#d54941" />
+      <text class="reject__text">{{certificationRejectReason}}</text>
+    </view>
+
+    <!-- Compact enterprise card, certified members only. -->
+    <view class="card enterprise" wx:if="{{showEnterpriseCard}}" id="enterprise-card">
+      <view class="enterprise__logo">{{enterpriseLogoText}}</view>
+      <view class="enterprise__body">
+        <view class="enterprise__name" id="enterprise-name">{{enterpriseName}}</view>
+        <view class="enterprise__meta">
+          <text class="enterprise__tag">{{enterpriseIndustry}}</text>
+          <text class="enterprise__dot">·</text>
+          <text class="enterprise__tag">{{enterpriseMemberLevel}}</text>
+        </view>
+      </view>
+      <view class="enterprise__role" id="enterprise-role">{{enterpriseRoleLabel}}</view>
+    </view>
+
+    <!-- Function entries. -->
+    <view class="card entries" id="entry-list">
+      <view
+        class="entry"
+        wx:for="{{entries}}"
+        wx:key="key"
+        id="entry-{{item.key}}"
+        data-key="{{item.key}}"
+        bind:tap="onEntryTap"
+      >
+        <view class="entry__left">
+          <t-icon name="{{item.icon}}" size="40rpx" color="#0052d9" />
+          <text class="entry__label">{{item.label}}</text>
+        </view>
+        <view class="entry__right">
+          <text class="entry__note" wx:if="{{item.note}}" id="entry-note-{{item.key}}">{{item.note}}</text>
+          <t-badge
+            wx:if="{{item.badgeCount > 0}}"
+            id="entry-badge-{{item.key}}"
+            count="{{item.badgeCount}}"
+            max-count="99"
+            shape="circle"
+          />
+          <t-icon name="chevron-right" size="32rpx" color="#c5c8cd" />
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
+

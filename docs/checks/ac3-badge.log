@@ -1,0 +1,35 @@
+=== STEP1 the My page of a certified enterprise admin (mock scenario verified_admin)
+$ automation_navigate --action reLaunch --url '/pages/mine/index?scenario=verified_admin'
+{"ok":true,"tool":"automation_navigate","clientName":"dsh-5","result":{"success":true}}
+
+=== STEP1 page data: the entry badge and the mirrored tab bar badge text
+$ automation_evaluate
+{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"route":"pages/mine/index","label":"已认证","publishBadgeCount":3,"postsNote":"3","postsBadgeCount":3,"tabBarBadgeText":"3"}}}}
+
+=== STEP1 screenshot: entry badge 3 and the tab bar badge of 我的 both show 3
+$ simulator_screenshot --path docs/screenshots/ac3-badge-sync.png
+{"ok":true,"tool":"simulator_screenshot","clientName":"dsh-5","result":{"success":true,"path":"E:\\AI接单\\Clawhunt\\delivery\\work\\2126\\repo\\docs\\screenshots\\ac3-badge-sync.png","imageWidth":441,"imageHeight":951}}
+
+=== STEP2 NEGATIVE CONTROL: write a deliberately stale tab bar badge text of 9 straight through wx.setTabBarBadge
+$ automation_evaluate: var t=String(9); wx.setTabBarBadge({index:1,text:t})
+{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":"9"}}}
+
+=== STEP2 NEGATIVE CONTROL: the platform callback of the stale write
+$ automation_evaluate: return globalThis.__bp
+{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"ok":1}}}}
+
+=== STEP2 NEGATIVE CONTROL screenshot: tab bar shows 9 while the entry badge still shows 3, so the check does discriminate
+$ simulator_screenshot --path docs/screenshots/ac3-negative-stale-badge.png
+{"ok":true,"tool":"simulator_screenshot","clientName":"dsh-5","result":{"success":true,"path":"E:\\AI接单\\Clawhunt\\delivery\\work\\2126\\repo\\docs\\screenshots\\ac3-negative-stale-badge.png","imageWidth":441,"imageHeight":951}}
+
+=== STEP3 RESTORE: run the real page onShow handler, which re-applies the badge from the summary
+$ automation_evaluate: page.onShow()
+{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"ran":1}}}}
+
+=== STEP3 page data after the onShow refresh
+$ automation_evaluate
+{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"route":"pages/mine/index","label":"已认证","publishBadgeCount":3,"postsNote":"3","postsBadgeCount":3,"tabBarBadgeText":"3"}}}}
+
+=== STEP3 RESTORE screenshot: the tab bar badge is back to 3
+$ simulator_screenshot --path docs/screenshots/ac3-badge-restored.png
+{"ok":true,"tool":"simulator_screenshot","clientName":"dsh-5","result":{"success":true,"path":"E:\\AI接单\\Clawhunt\\delivery\\work\\2126\\repo\\docs\\screenshots\\ac3-badge-restored.png","imageWidth":441,"imageHeight":951}}

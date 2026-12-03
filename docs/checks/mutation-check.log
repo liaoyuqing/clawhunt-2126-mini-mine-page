@@ -1,0 +1,54 @@
+$ node scripts/mutation-check.mjs
+mutation-check: each mutation must turn the positive suite red
+
+--- mutation: AC3 badge count drops the rejected count ---
+file: miniprogram/utils/mine-view.ts
+suite exit_code=1
+expected: non-zero (the check must turn red)
+observed: non-zero, the check turned red
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (32)[39m
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[41m[1m FAIL [22m[49m tests/mine-controller.spec.ts[2m > [22mAC2 onShow refresh picks up the certification state[2m > [22mevery refresh reloads the data, so the pending count stays in sync
+[31m[1mAssertionError[22m: expected 2 to be 3 // Object.is equality[39m
+[41m[1m FAIL [22m[49m tests/mine-controller.spec.ts[2m > [22mAC3 the badge of the my tab is written on every refresh[2m > [22mwrites the pending count of the my publishing entry into the tab badge
+[31m[1mAssertionError[22m: expected 2 to be 3 // Object.is equality[39m
+[41m[1m FAIL [22m[49m tests/mine-view.spec.ts[2m > [22mpublish badge count[2m > [22mis the sum of the reviewing count and the rejected count
+[31m[1mAssertionError[22m: expected 2 to be 3 // Object.is equality[39m
+[41m[1m FAIL [22m[49m tests/mine-view.spec.ts[2m > [22mpublish badge count[2m > [22mis written onto the my publishing entry
+[31m[1mAssertionError[22m: expected 2 to be 3 // Object.is equality[39m
+[41m[1m FAIL [22m[49m tests/tabbar-badge.spec.ts[2m > [22mAC3 tab bar badge[2m > [22mwrites the sum of reviewing and rejected into the my tab
+
+--- mutation: AC1 badge label is hard coded to verified ---
+file: miniprogram/utils/mine-view.ts
+suite exit_code=1
+expected: non-zero (the check must turn red)
+observed: non-zero, the check turned red
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (32)[39m
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[41m[1m FAIL [22m[49m tests/mine-controller.spec.ts[2m > [22mAC2 onShow refresh picks up the certification state[2m > [22mshows the reviewing state after the certification request was submitted
+[31m[1mAssertionError[22m: expected '已认证' to be '审核中' // Object.is equality[39m
+[41m[1m FAIL [22m[49m tests/mine-controller.spec.ts[2m > [22mAC2 onShow refresh picks up the certification state[2m > [22mthe state changes between two refreshes of the same controller
+[31m[1mAssertionError[22m: expected '已认证' to be '未认证' // Object.is equality[39m
+[41m[1m FAIL [22m[49m tests/mine-view.spec.ts[2m > [22mAC1 certification badge of the four states[2m > [22munverified shows the certify button and no enterprise card
+[31m[1mAssertionError[22m: expected '已认证' to be '未认证' // Object.is equality[39m
+[41m[1m FAIL [22m[49m tests/mine-view.spec.ts[2m > [22mAC1 certification badge of the four states[2m > [22mpending shows the reviewing badge and no certify button
+[31m[1mAssertionError[22m: expected '已认证' to be '审核中' // Object.is equality[39m
+[41m[1m FAIL [22m[49m tests/mine-view.spec.ts[2m > [22mAC1 certification badge of the four states[2m > [22mthe rejected state shows the certify button and the reject reason
+
+--- mutation: AC3 the controller stops writing the tab bar badge ---
+file: miniprogram/controller/mine-controller.ts
+suite exit_code=1
+expected: non-zero (the check must turn red)
+observed: non-zero, the check turned red
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m31 passed[39m[22m[90m (32)[39m
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[41m[1m FAIL [22m[49m tests/mine-controller.spec.ts[2m > [22mAC3 the badge of the my tab is written on every refresh[2m > [22mwrites the pending count of the my publishing entry into the tab badge
+[31m[1mAssertionError[22m: expected '' to be '3' // Object.is equality[39m
+
+mutation-check result: PASS (all 3 mutations turned the suite red)
