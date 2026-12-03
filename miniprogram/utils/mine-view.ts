@@ -4,7 +4,13 @@
  * Everything in this module is free of wx APIs so that the page behaviour can be
  * asserted by unit tests (vitest) without a simulator.
  */
-import type { CertificationStatus, EnterpriseRole, MineProfile, ResourceSummary } from '../types/mine';
+import type {
+  CertificationStatus,
+  Enterprise,
+  EnterpriseRole,
+  MineProfile,
+  ResourceSummary,
+} from '../types/mine';
 import { enterpriseRoute } from './routes';
 
 /** Visual configuration of the certification badge, one per certification status. */
@@ -57,6 +63,54 @@ export function enterpriseRoleLabel(role: EnterpriseRole): string {
   return role === 'admin' ? '企业管理员' : '成员';
 }
 
+/** 企业卡组件 enterprise-card 的 enterprise 入参。 */
+export interface EnterpriseCardEnterprise {
+  name: string;
+  industry: string;
+  memberLevel: string;
+  logoText: string;
+}
+
+/** 传给 enterprise-card 组件的全部 props（与组件 properties 一一对应）。 */
+export interface EnterpriseCardProps {
+  /** 卡片尺寸；本页固定使用 compact 紧凑尺寸。 */
+  size: 'compact' | 'medium';
+  enterprise: EnterpriseCardEnterprise;
+  /** 企业角色文案：企业管理员 / 成员。 */
+  role: string;
+}
+
+/** 空的企业卡 props，用于未认证、审核中、已驳回与游客态。 */
+export function emptyEnterpriseCard(): EnterpriseCardProps {
+  return {
+    size: 'compact',
+    enterprise: { name: '', industry: '', memberLevel: '', logoText: '' },
+    role: '',
+  };
+}
+
+/**
+ * 组装 enterprise-card 组件的 props。
+ *
+ * 页面以 <enterprise-card size="compact" enterprise="{{enterpriseCard.enterprise}}"
+ * role="{{enterpriseCard.role}}" /> 的方式使用，因此字段名必须与组件契约一致。
+ */
+export function enterpriseCardProps(enterprise: Enterprise | undefined): EnterpriseCardProps {
+  if (!enterprise) {
+    return emptyEnterpriseCard();
+  }
+  return {
+    size: 'compact',
+    enterprise: {
+      name: enterprise.name,
+      industry: enterprise.industry,
+      memberLevel: enterprise.memberLevel,
+      logoText: enterprise.logoText,
+    },
+    role: enterpriseRoleLabel(enterprise.role),
+  };
+}
+
 /**
  * Badge count of the "my publishing" entry.
  *
@@ -97,6 +151,8 @@ export interface MineView {
   showCertifyButton: boolean;
   /** True when the compact enterprise card has to be shown. */
   showEnterpriseCard: boolean;
+  /** enterprise-card 组件的 props（企业名、行业、会员等级、角色、尺寸）。 */
+  enterpriseCard: EnterpriseCardProps;
   /** Enterprise name shown on the compact enterprise card. */
   enterpriseName: string;
   enterpriseIndustry: string;
@@ -134,6 +190,7 @@ export function deriveMineView(profile: MineProfile | null, summary: ResourceSum
       certificationRejectReason: '',
       showCertifyButton: false,
       showEnterpriseCard: false,
+      enterpriseCard: emptyEnterpriseCard(),
       enterpriseName: '',
       enterpriseIndustry: '',
       enterpriseMemberLevel: '',
@@ -165,6 +222,10 @@ export function deriveMineView(profile: MineProfile | null, summary: ResourceSum
     certificationRejectReason: profile.certificationRejectReason || '',
     showCertifyButton: profile.certificationStatus === 'unverified' || profile.certificationStatus === 'rejected',
     showEnterpriseCard: profile.certificationStatus === 'verified' && !!enterprise,
+    enterpriseCard:
+      profile.certificationStatus === 'verified' && enterprise
+        ? enterpriseCardProps(enterprise)
+        : emptyEnterpriseCard(),
     enterpriseName: enterprise ? enterprise.name : '',
     enterpriseIndustry: enterprise ? enterprise.industry : '',
     enterpriseMemberLevel: enterprise ? enterprise.memberLevel : '',

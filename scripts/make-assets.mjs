@@ -74,48 +74,63 @@ function encodePng(width, height, rgba) {
 }
 
 /**
- * Draw a solid rounded square with a simple glyph.
+ * Describe whether a point is inside the glyph of the given tab bar icon.
+ *
+ * Coordinates are normalised to 0..1 so the same definition works for any icon size.
+ *
+ * @param {string} glyph icon name, "home" or "user"
+ * @param {number} x horizontal position in 0..1
+ * @param {number} y vertical position in 0..1
+ */
+function inGlyph(glyph, x, y) {
+  if (glyph === 'home') {
+    const inRoof = y >= 0.14 && y <= 0.48 && Math.abs(x - 0.5) <= (y - 0.14) * 0.92;
+    const inBody = y > 0.44 && y <= 0.86 && Math.abs(x - 0.5) <= 0.27;
+    const inDoor = y > 0.62 && y <= 0.86 && Math.abs(x - 0.5) <= 0.1;
+    return (inRoof || inBody) && !inDoor;
+  }
+  const inHead = Math.hypot(x - 0.5, y - 0.3) <= 0.16;
+  const shoulders = Math.hypot((x - 0.5) / 0.31, (y - 0.92) / 0.34) <= 1 && y < 0.9;
+  return inHead || shoulders;
+}
+
+/**
+ * Draw a tab bar icon: a transparent canvas with the glyph painted in the given colour.
+ *
+ * The glyph is sampled 4x4 times per pixel and averaged, which gives smooth edges at the
+ * 81px source size that the tab bar renders at roughly 27px.
  *
  * @param {number} size edge length in pixels
- * @param {number[]} rgb fill colour of the glyph area
+ * @param {number[]} rgb glyph colour
+ * @param {string} glyph icon name, "home" or "user"
  */
 function drawIcon(size, rgb, glyph) {
   const rgba = Buffer.alloc(size * size * 4, 0);
   const [r, g, b] = rgb;
+  const samples = 4;
   for (let y = 0; y < size; y += 1) {
     for (let x = 0; x < size; x += 1) {
+      let hits = 0;
+      for (let sy = 0; sy < samples; sy += 1) {
+        for (let sx = 0; sx < samples; sx += 1) {
+          const px = (x + (sx + 0.5) / samples) / size;
+          const py = (y + (sy + 0.5) / samples) / size;
+          if (inGlyph(glyph, px, py)) {
+            hits += 1;
+          }
+        }
+      }
+      if (hits === 0) {
+        continue;
+      }
       const i = (y * size + x) * 4;
       rgba[i] = r;
       rgba[i + 1] = g;
       rgba[i + 2] = b;
-      rgba[i + 3] = 255;
+      rgba[i + 3] = Math.round((hits / (samples * samples)) * 255);
     }
   }
-  // Punch a light glyph into the middle so the icon is visible in the tab bar.
-  const light = [255, 255, 255];
-  const s = size;
-  const half = Math.floor(s / 2);
-  for (let y = 0; y < s; y += 1) {
-    for (let x = 0; x < s; x += 1) {
-      const dx = x - half + 0.5;
-      const dy = y - half + 0.5;
-      let hit = false;
-      if (glyph === 'home') {
-        hit = dy < -s * 0.08 && Math.abs(dx) < s * 0.3 - dy * 0.6;
-      } else if (glyph === 'user') {
-        hit = dy < -s * 0.08 && Math.abs(dx) < s * 0.18;
-      } else {
-        hit = dy > -s * 0.05 && dy < s * 0.28 && Math.abs(dx) < s * 0.2;
-      }
-      if (hit) {
-        const i = (y * s + x) * 4;
-        rgba[i] = light[0];
-        rgba[i + 1] = light[1];
-        rgba[i + 2] = light[2];
-      }
-    }
-  }
-  return encodePng(s, s, rgba);
+  return encodePng(size, size, rgba);
 }
 
 /** Draw the round demo avatar. */

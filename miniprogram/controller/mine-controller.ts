@@ -14,8 +14,8 @@ import type { MineTransport } from '../services/mine';
 import { sessionStore } from '../store/session';
 import { TabBarStore, tabBarStore } from '../store/tabbar';
 import type { MineProfile, ResourceSummary } from '../types/mine';
-import type { MineEntry } from '../utils/mine-view';
-import { deriveMineView } from '../utils/mine-view';
+import type { EnterpriseCardProps, MineEntry } from '../utils/mine-view';
+import { deriveMineView, emptyEnterpriseCard } from '../utils/mine-view';
 import { MINE_TAB_INDEX, mineBadgeText } from '../utils/tabbar-badge';
 
 /** View data rendered by pages/mine/index. */
@@ -33,6 +33,8 @@ export interface MineViewData {
   certificationRejectReason: string;
   showCertifyButton: boolean;
   showEnterpriseCard: boolean;
+  /** Props handed to the enterprise-card component. */
+  enterpriseCard: EnterpriseCardProps;
   enterpriseName: string;
   enterpriseIndustry: string;
   enterpriseMemberLevel: string;
@@ -73,6 +75,7 @@ export function emptyMineViewData(): MineViewData {
     certificationRejectReason: '',
     showCertifyButton: false,
     showEnterpriseCard: false,
+    enterpriseCard: emptyEnterpriseCard(),
     enterpriseName: '',
     enterpriseIndustry: '',
     enterpriseMemberLevel: '',
@@ -169,6 +172,7 @@ export class MineController {
       certificationRejectReason: view.certificationRejectReason,
       showCertifyButton: view.showCertifyButton,
       showEnterpriseCard: view.showEnterpriseCard,
+      enterpriseCard: view.enterpriseCard,
       enterpriseName: view.enterpriseName,
       enterpriseIndustry: view.enterpriseIndustry,
       enterpriseMemberLevel: view.enterpriseMemberLevel,

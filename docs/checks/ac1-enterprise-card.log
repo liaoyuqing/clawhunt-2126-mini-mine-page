@@ -1,0 +1,35 @@
+# AC1 补充取证：已认证态确实渲染 enterprise-card 组件，并以 size=compact 传入企业信息与角色
+# 环境：微信开发者工具模拟器（隔离位 dsh-1）；微信原生小程序 + TypeScript + TDesign
+# 取证：automation_evaluate -> page.selectComponent('#enterprise-card') 命中组件实例并读取其 properties；同一调用内对照页面传入的 enterpriseCard
+
+$ wechatide -c dsh-1 simulator_refresh --project <repo>      # 复位 mock 认证状态
+$ wechatide -c dsh-1 automation_navigate --action reLaunch --url /pages/mine/index?scenario=verified_admin
+  scenario=verified_admin
+    componentFound=1
+    properties.size=compact
+    properties.role=企业管理员
+    properties.enterprise.name=示例产业科技（虚构）
+    properties.enterprise.industry=智能制造
+    properties.enterprise.memberLevel=金牌会员
+    page.enterpriseCard.size=compact
+    page.enterpriseCard.role=企业管理员
+$ wechatide -c dsh-1 automation_navigate --action reLaunch --url /pages/mine/index?scenario=verified_member
+  scenario=verified_member
+    componentFound=1
+    properties.size=compact
+    properties.role=成员
+    properties.enterprise.name=示例产业科技（虚构）
+    properties.enterprise.industry=智能制造
+    properties.enterprise.memberLevel=金牌会员
+    page.enterpriseCard.size=compact
+    page.enterpriseCard.role=成员
+
+# 组件契约（miniprogram/components/enterprise-card/index.ts 的 properties）
+  enterprise: Object  -> { name, industry, memberLevel, logoText }
+  role:       String  -> 企业管理员 / 成员（也接受 admin / member 角色码）
+  size:       String  -> compact | medium（默认 medium，本页固定传 compact）
+  事件:       bind:click -> detail = { name, role }
+
+# 结论：组件实例命中 1，properties.size=compact，properties.role 与企业角色一致；
+#       企业名/行业/会员等级三字段来自 GET /api/mini/me 的 mock 响应，页面不再内联企业卡标记。
+# 截图：docs/screenshots/ac1-verified-admin.png、docs/screenshots/ac1-verified-member.png

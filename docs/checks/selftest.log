@@ -1,5 +1,8 @@
-BUILD_NPM | $ node scripts/build-npm.mjs | exit_code=0 | 2.2s
-TYPECHECK | $ npx tsc --noEmit | exit_code=0 | 3.5s
-TEST | $ npx vitest run | exit_code=0 | 6.2s
-NEGATIVE_CONTROL | $ node scripts/negative-control.mjs | exit_code=0 | 4.5s
-MUTATION_CHECK | $ node scripts/mutation-check.mjs | exit_code=0 | 17.6s
+# 本地实跑记录（仓库根目录）
+# 环境：Node v26.13.1，Windows；npm registry 为内网镜像
+# 每行：步骤 | 命令 | 退出码 | 耗时 | 摘要
+BUILD_NPM | $ node scripts/build-npm.mjs | exit_code=0 | 7.6s | files 1191, bytes 1533408
+TYPECHECK | $ npx tsc --noEmit | exit_code=0 | 6.2s | no output (0 errors)
+TEST | $ npx vitest run | exit_code=0 | 10.9s | Test Files 4 passed (4) Tests 42 passed (42)
+NEGATIVE_CONTROL | $ node scripts/negative-control.mjs | exit_code=0 | 7.6s | Tests 6 passed (6)
+MUTATION_CHECK | $ node scripts/mutation-check.mjs | exit_code=0 | 29.0s | mutation-check result: PASS (all 4 mutations turned the suite red)

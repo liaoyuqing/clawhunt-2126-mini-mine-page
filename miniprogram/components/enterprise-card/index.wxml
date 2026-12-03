@@ -1,0 +1,46 @@
+<wxs module="fmt">
+  var ROLES = { admin: '企业管理员', member: '成员' };
+
+  function roleText(role) {
+    if (!role) {
+      return '';
+    }
+    return ROLES[role] || role;
+  }
+
+  function sizeClass(size) {
+    if (size === 'compact') {
+      return 'ec ec--compact';
+    }
+    return 'ec ec--medium';
+  }
+
+  function logoTxt(name, logoText) {
+    if (logoText) {
+      return logoText;
+    }
+    if (!name) {
+      return '';
+    }
+    return name.substring(0, 2);
+  }
+
+  module.exports = {
+    roleText: roleText,
+    sizeClass: sizeClass,
+    logoTxt: logoTxt,
+  };
+</wxs>
+
+<view class="{{fmt.sizeClass(size)}}" id="enterprise-card" bind:tap="onTap">
+  <view class="ec__logo">{{fmt.logoTxt(enterprise.name, enterprise.logoText)}}</view>
+  <view class="ec__body">
+    <view class="ec__name" id="enterprise-name">{{enterprise.name}}</view>
+    <view class="ec__meta" id="enterprise-meta">
+      <text class="ec__text">{{enterprise.industry}}</text>
+      <text class="ec__dot">·</text>
+      <text class="ec__text">{{enterprise.memberLevel}}</text>
+    </view>
+  </view>
+  <view class="ec__role" wx:if="{{fmt.roleText(role)}}" id="enterprise-role">{{fmt.roleText(role)}}</view>
+</view>

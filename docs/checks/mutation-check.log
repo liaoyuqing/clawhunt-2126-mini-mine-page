@@ -7,8 +7,8 @@ suite exit_code=1
 expected: non-zero (the check must turn red)
 observed: non-zero, the check turned red
 
-[2m Test Files [22m [1m[31m3 failed[39m[22m[90m (3)[39m
-[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (32)[39m
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m36 passed[39m[22m[90m (42)[39m
 [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
 [41m[1m FAIL [22m[49m tests/mine-controller.spec.ts[2m > [22mAC2 onShow refresh picks up the certification state[2m > [22mevery refresh reloads the data, so the pending count stays in sync
 [31m[1mAssertionError[22m: expected 2 to be 3 // Object.is equality[39m
@@ -26,8 +26,8 @@ suite exit_code=1
 expected: non-zero (the check must turn red)
 observed: non-zero, the check turned red
 
-[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
-[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (32)[39m
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m36 passed[39m[22m[90m (42)[39m
 [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
 [41m[1m FAIL [22m[49m tests/mine-controller.spec.ts[2m > [22mAC2 onShow refresh picks up the certification state[2m > [22mshows the reviewing state after the certification request was submitted
 [31m[1mAssertionError[22m: expected '已认证' to be '审核中' // Object.is equality[39m
@@ -45,10 +45,22 @@ suite exit_code=1
 expected: non-zero (the check must turn red)
 observed: non-zero, the check turned red
 
-[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
-[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m31 passed[39m[22m[90m (32)[39m
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m41 passed[39m[22m[90m (42)[39m
 [31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
 [41m[1m FAIL [22m[49m tests/mine-controller.spec.ts[2m > [22mAC3 the badge of the my tab is written on every refresh[2m > [22mwrites the pending count of the my publishing entry into the tab badge
 [31m[1mAssertionError[22m: expected '' to be '3' // Object.is equality[39m
 
-mutation-check result: PASS (all 3 mutations turned the suite red)
+--- mutation: AC1 the page stops passing size="compact" to enterprise-card ---
+file: miniprogram/pages/mine/index.wxml
+suite exit_code=1
+expected: non-zero (the check must turn red)
+observed: non-zero, the check turned red
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m41 passed[39m[22m[90m (42)[39m
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[41m[1m FAIL [22m[49m tests/enterprise-card.spec.ts[2m > [22mAC1 enterprise-card wiring[2m > [22mthe page wxml uses enterprise-card with size="compact" and the card props
+[31m[1mAssertionError[22m: expected '<view class="page">\n  <!-- Guest sta…' to contain 'size="compact"'[39m
+
+mutation-check result: PASS (all 4 mutations turned the suite red)

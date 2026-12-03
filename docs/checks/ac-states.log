@@ -13,8 +13,18 @@ AC1|已驳回显示「去认证」按钮|true|true|docs/screenshots/ac1-rejected
 AC1|审核中不显示「去认证」按钮|false|false|docs/screenshots/ac1-pending.png
 AC1|已认证不显示「去认证」按钮|false|false|docs/screenshots/ac1-verified-admin.png
 AC1|「去认证」跳转目标|/pkg-member/auth/index|/pkg-member/auth/index|docs/checks/ac2-onshow.log
-AC1|已认证展示本企业 enterprise-card|true|true|docs/screenshots/ac1-verified-admin.png
-AC1|enterprise-card 形态（紧凑单行卡片）|compact|compact|miniprogram/pages/mine/index.wxml
+AC1|已认证展示本企业 enterprise-card（组件渲染）|true|true|docs/screenshots/ac1-verified-admin.png
+AC1|enterprise-card 组件已注册（页面 usingComponents）|../../components/enterprise-card/index|../../components/enterprise-card/index|miniprogram/pages/mine/index.json
+AC1|enterprise-card 使用方式（size 入参）|size="compact"|size="compact"|miniprogram/pages/mine/index.wxml
+AC1|enterprise-card 组件实例存在（selectComponent 命中）|1|1|docs/checks/ac1-enterprise-card.log
+AC1|组件实参 size（已认证·管理员）|compact|compact|docs/checks/ac1-enterprise-card.log
+AC1|组件实参 role（已认证·管理员）|企业管理员|企业管理员|docs/checks/ac1-enterprise-card.log
+AC1|组件实参 role（已认证·普通成员）|成员|成员|docs/checks/ac1-enterprise-card.log
+AC1|组件实参 enterprise.name（已认证）|示例产业科技（虚构）|示例产业科技（虚构）|docs/checks/ac1-enterprise-card.log
+AC1|组件实参 enterprise.industry（已认证）|智能制造|智能制造|docs/checks/ac1-enterprise-card.log
+AC1|组件实参 enterprise.memberLevel（已认证）|金牌会员|金牌会员|docs/checks/ac1-enterprise-card.log
+AC1|未认证态不渲染企业卡（enterpriseCard 为空）|空|空|tests/enterprise-card.spec.ts
+AC1|compact 内边距小于默认尺寸|18rpx 24rpx<32rpx|18rpx 24rpx<32rpx|miniprogram/components/enterprise-card/index.wxss
 AC1|企业角色（企业管理员）|企业管理员|企业管理员|docs/screenshots/ac1-verified-admin.png
 AC1|企业角色（普通成员）|成员|成员|docs/screenshots/ac1-verified-member.png
 AC1|企业资料入口路由（管理员进编辑页）|/pkg-member/enterprise/index?mode=edit|/pkg-member/enterprise/index?mode=edit|tests/mine-view.spec.ts
@@ -39,11 +49,12 @@ AC3|角标写入 tabBar store 的 index|1|1|miniprogram/utils/tabbar-badge.ts
 AC3|反向对照：强制陈旧角标 9 后 tabBar 显示|9|9|docs/screenshots/ac3-negative-stale-badge.png
 AC3|反向对照：陈旧角标时入口角标仍为|3|3|docs/screenshots/ac3-negative-stale-badge.png
 AC3|onShow 后角标恢复|3|3|docs/screenshots/ac3-badge-restored.png
+AC3|角标数为 0 时移除角标（不残留红点）|removeTabBarBadge|removeTabBarBadge|miniprogram/app.ts
 AC1|游客态提示文案|未登录，请先登录后再查看「我的」|未登录，请先登录后再查看「我的」|docs/screenshots/ac1-guest.png
 AC1|游客态重试按钮|显示|显示|docs/screenshots/ac1-guest.png
 AC1|游客态「我的」角标清除|(空)|(空)|docs/screenshots/ac1-guest.png
 ALL|两路上游契约路径|/api/mini/me;/api/mini/me/resources/summary|/api/mini/me;/api/mini/me/resources/summary|miniprogram/services/mine.ts
-ALL|单元测试用例数|32|32|docs/checks/selftest.log
+ALL|单元测试用例数|42|42|docs/checks/selftest.log
 ALL|类型检查退出码|0|0|docs/checks/selftest.log
 ALL|反向对照用例数|6|6|docs/checks/negative-control.log
-ALL|变异测试全红数|3|3|docs/checks/mutation-check.log
+ALL|变异测试全红数|4|4|docs/checks/mutation-check.log

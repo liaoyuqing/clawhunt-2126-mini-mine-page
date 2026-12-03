@@ -26,7 +26,8 @@
 import { MineController } from '../../controller/mine-controller';
 import { normalizeScenario } from '../../services/mine';
 import { sessionStore } from '../../store/session';
-import type { MineEntry } from '../../utils/mine-view';
+import type { EnterpriseCardProps, MineEntry } from '../../utils/mine-view';
+import { emptyEnterpriseCard } from '../../utils/mine-view';
 import { ROUTES } from '../../utils/routes';
 
 interface MinePageData {
@@ -46,6 +47,8 @@ interface MinePageData {
   certificationRejectReason: string;
   showCertifyButton: boolean;
   showEnterpriseCard: boolean;
+  /** Props of the enterprise-card component (compact size, enterprise, role). */
+  enterpriseCard: EnterpriseCardProps;
   enterpriseName: string;
   enterpriseIndustry: string;
   enterpriseMemberLevel: string;
@@ -74,6 +77,7 @@ Page<MinePageData, WechatMiniprogram.Page.CustomOption>({
     certificationRejectReason: '',
     showCertifyButton: false,
     showEnterpriseCard: false,
+    enterpriseCard: emptyEnterpriseCard(),
     enterpriseName: '',
     enterpriseIndustry: '',
     enterpriseMemberLevel: '',
@@ -118,6 +122,17 @@ Page<MinePageData, WechatMiniprogram.Page.CustomOption>({
   /** "Go certify" button: jump to the certification page. */
   onCertify() {
     wx.navigateTo({ url: ROUTES.auth });
+  },
+
+  /**
+   * enterprise-card tap handler: open the enterprise profile page with the role
+   * specific mode (editable for the admin, read-only for ordinary members).
+   */
+  onEnterpriseTap() {
+    const entry = this.data.entries.find((item) => item.key === 'enterprise');
+    if (entry) {
+      wx.navigateTo({ url: entry.route });
+    }
   },
 
   /** Entry list tap handler. */

@@ -18,6 +18,7 @@
 miniprogram/
   app.ts / app.json / app.wxss        应用入口，onLaunch 注入 tabBar 角标适配器
   pages/mine/index.{ts,json,wxml,wxss}  本单交付的「我的」tab 页
+  components/enterprise-card/index     企业卡组件（入参 enterprise / role / size，支持 size="compact"）
   pages/home/index                      首页简化页（tabBar 第 1 项）
   pkg-member/auth/index                 认证申请页（含 mock 审核操作）
   pkg-member/posts|connections|profile|enterprise/index   四个功能入口落地页
@@ -108,19 +109,39 @@ interface ResourceSummary {
 
 - **四态认证徽标**：`utils/mine-view.ts` 的 `CERTIFICATION_META` 为每个状态固定 `theme` + `variant` + `icon` + 文案（未认证：default / light-outline / info-circle；审核中：warning / light / time；已认证：success / light / check-circle-filled；已驳回：danger / light / error-circle-filled），四组组合互不相同。
 - **「去认证」按钮**：`showCertifyButton = status === 'unverified' || status === 'rejected'`，点击跳 `pkg-member/auth/index`。
-- **本企业卡片**：已认证且存在企业时展示紧凑单行卡片（企业名、行业、会员等级、角色），角色取 `enterprise.role`，展示为「企业管理员 / 成员」。
+- **本企业卡片**：已认证且存在企业时，页面通过 `usingComponents` 引用自建组件 `enterprise-card`，以 `<enterprise-card size="compact" enterprise="{{enterpriseCard.enterprise}}" role="{{enterpriseCard.role}}" />` 渲染紧凑单行卡片（企业名、行业、会员等级、角色）；角色取 `enterprise.role`，展示为「企业管理员 / 成员」。组件入参由 `utils/mine-view.ts` 的 `enterpriseCardProps()` 组装，页面不再内联企业卡标记。
 - **功能入口**：「我的发布」角标 = `pendingPublishCount + rejectedPublishCount`（审核中与已驳回之和）；「我的对接」展示 `connectionCount`；「企业资料」按角色路由，管理员进 `?mode=edit`，成员进 `?mode=readonly`。
 - **onShow 刷新**：`pages/mine/index.ts` 的 `onShow` 调用 `MineController.refresh()`，每次进入页面都会重新拉取两路契约并重算视图，因此认证通过后返回本页即可见新状态。
 - **角标同步**：`MineController.applyData()` 在派生视图后调用 `tabBarStore.setBadge(1, mineBadgeText(summary))`，与入口角标使用同一个计数函数 `publishBadgeCount()`，保证两处恒等；计数为 0 时写入空串以清除角标。
 - **游客态**：传输层抛 `GuestError` 时进入游客分支，展示提示文案与「重新加载」按钮，并清除 tabBar 角标。
 
+## enterprise-card 接正式组件时的替换点
+
+本仓库的 `miniprogram/components/enterprise-card/` 是**同契约的组件桩**（需求允许「依赖其他工单的接口时，用接口桩或 mock 先行，并在 README 写明对接点」）。它对外暴露的属性与取值，与后续工单提供的正式 enterprise-card 组件一致：
+
+| 属性 | 类型 | 取值 | 说明 |
+| --- | --- | --- | --- |
+| `enterprise` | Object | `{ name, industry, memberLevel, logoText }` | 来自 `GET /api/mini/me` 的 `enterprise` 字段；`logoText` 缺省时组件取企业名前两个字 |
+| `role` | String | `企业管理员` / `成员`（也接受角色码 `admin` / `member`） | 企业角色，页面取 `enterprise.role` 映射后的中文 |
+| `size` | String | `compact` / `medium`（默认 `medium`） | 本页固定传 `compact`：内边距 18rpx 24rpx（默认 32rpx），企业名 27rpx（默认 32rpx） |
+| `bind:click` | 事件 | `detail = { name, role }` | 点击卡片；本页用它跳企业资料（管理员编辑页 / 成员只读页） |
+
+替换成正式组件时只需两步，页面无需改造：
+
+1. 把 `miniprogram/pages/mine/index.json` 的 `usingComponents["enterprise-card"]` 从 `../../components/enterprise-card/index` 改成正式组件的路径（例如 `tdesign-miniprogram/enterprise-card/enterprise-card` 或对应工单给出的包路径）；
+2. 删除本仓库 `miniprogram/components/enterprise-card/` 目录。
+
+`pages/mine/index.wxml` 里的 `<enterprise-card size="compact" enterprise="{{enterpriseCard.enterprise}}" role="{{enterpriseCard.role}}" bind:click="onEnterpriseTap" />`，以及 `utils/mine-view.ts` 的 `enterpriseCardProps()` 组装的入参，都不需要改动。**若正式组件的属性名或取值与本表不一致，改的也只是这一个页面文件里的属性绑定与 `enterpriseCardProps()` 的映射，不涉及页面结构与业务逻辑。**
+
+反向验证：`tests/enterprise-card.spec.ts` 断言页面 json 注册了该组件、wxml 以 `size="compact"` 使用它、内联卡片标记已移除、组件实例的 properties 与 `enterpriseCardProps()` 一致；`scripts/mutation-check.mjs` 的第 4 个变异会把 wxml 里的 `size="compact"` 改坏，套件必须变红。
+
 ## 测试与校验
 
 ```bash
 npm run typecheck              # 期望 exit 0
-npm test                       # 期望 3 个文件 / 32 个用例全绿
+npm test                       # 期望 4 个文件 / 42 个用例全绿
 node scripts/negative-control.mjs   # 反向对照：故意构造不一致，期望 6 个用例判红通过
-node scripts/mutation-check.mjs     # 变异测试：3 处真实破坏，期望正向套件全部变红
+node scripts/mutation-check.mjs     # 变异测试：4 处真实破坏，期望正向套件全部变红
 ```
 
 本机实测（详见 `docs/checks/selftest.log`）：
@@ -129,11 +150,11 @@ node scripts/mutation-check.mjs     # 变异测试：3 处真实破坏，期望�
 | --- | --- | --- |
 | `node scripts/build-npm.mjs` | 0 | 1191 files / 1533408 bytes |
 | `npx tsc --noEmit` | 0 | 无输出 |
-| `npx vitest run` | 0 | 3 files / 32 tests passed |
+| `npx vitest run` | 0 | 4 files / 42 tests passed |
 | `node scripts/negative-control.mjs` | 0 | 6 tests passed |
-| `node scripts/mutation-check.mjs` | 0 | 3 个变异全部使正向套件变红 |
+| `node scripts/mutation-check.mjs` | 0 | 4 个变异全部使正向套件变红 |
 
-反向对照不是「没崩」：`tests/negative/` 里故意构造「漏算已驳回数」「角标文本陈旧」「角标计数与入口不一致」等错误输入，断言一致性判定必须返回不一致；`scripts/mutation-check.mjs` 则直接改坏 `publishBadgeCount()`、徽标文案与角标写入，验证正向套件确实会变红，跑完逐字节还原源文件。
+反向对照不是「没崩」：`tests/negative/` 里故意构造「漏算已驳回数」「角标文本陈旧」「角标计数与入口不一致」等错误输入，断言一致性判定必须返回不一致；`scripts/mutation-check.mjs` 则直接改坏 `publishBadgeCount()`、徽标文案、角标写入与页面传给企业卡的 `size="compact"`，验证正向套件确实会变红，跑完逐字节还原源文件。
 
 ## 取证材料
 
@@ -144,6 +165,7 @@ node scripts/mutation-check.mjs     # 变异测试：3 处真实破坏，期望�
 | `docs/checks/negative-control.log` | 反向对照原始输出 |
 | `docs/checks/mutation-check.log` | 变异测试原始输出 |
 | `docs/checks/ac2-onshow.log` | 认证前后 onShow 刷新的模拟器实测记录 |
+| `docs/checks/ac1-enterprise-card.log` | enterprise-card 组件实例与其 properties（size / role / enterprise.*）的模拟器实测记录 |
 | `docs/checks/ac3-badge.log` | 入口角标与 tabBar 角标一致性的模拟器实测记录（含反向对照） |
 | `docs/screenshots/ac1-*.png` | 未认证 / 审核中 / 已认证企业管理员 / 已认证普通成员 / 已驳回 / 游客 6 种状态截图 |
 | `docs/screenshots/ac2-*.png` | 认证前 → 认证页 → 认证通过后返回本页 3 张截图 |

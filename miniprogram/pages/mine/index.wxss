@@ -57,58 +57,6 @@
   flex: 1;
 }
 
-/* Compact enterprise card. */
-.enterprise {
-  display: flex;
-  align-items: center;
-  padding: 24rpx 28rpx;
-}
-
-.enterprise__logo {
-  width: 72rpx;
-  height: 72rpx;
-  border-radius: 16rpx;
-  background-color: #e6efff;
-  color: #0052d9;
-  font-size: 28rpx;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 20rpx;
-}
-
-.enterprise__body {
-  flex: 1;
-  min-width: 0;
-}
-
-.enterprise__name {
-  font-size: 30rpx;
-  font-weight: 600;
-  color: #1a1d24;
-}
-
-.enterprise__meta {
-  margin-top: 6rpx;
-  font-size: 22rpx;
-  color: #8a8f99;
-}
-
-.enterprise__dot {
-  margin: 0 10rpx;
-}
-
-.enterprise__role {
-  flex-shrink: 0;
-  margin-left: 16rpx;
-  padding: 6rpx 16rpx;
-  border-radius: 100rpx;
-  background-color: #e6efff;
-  color: #0052d9;
-  font-size: 22rpx;
-}
-
 .entries {
   padding: 8rpx 28rpx;
 }

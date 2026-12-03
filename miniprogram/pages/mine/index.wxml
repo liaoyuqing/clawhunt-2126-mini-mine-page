@@ -43,19 +43,15 @@
       <text class="reject__text">{{certificationRejectReason}}</text>
     </view>
 
-    <!-- Compact enterprise card, certified members only. -->
-    <view class="card enterprise" wx:if="{{showEnterpriseCard}}" id="enterprise-card">
-      <view class="enterprise__logo">{{enterpriseLogoText}}</view>
-      <view class="enterprise__body">
-        <view class="enterprise__name" id="enterprise-name">{{enterpriseName}}</view>
-        <view class="enterprise__meta">
-          <text class="enterprise__tag">{{enterpriseIndustry}}</text>
-          <text class="enterprise__dot">·</text>
-          <text class="enterprise__tag">{{enterpriseMemberLevel}}</text>
-        </view>
-      </view>
-      <view class="enterprise__role" id="enterprise-role">{{enterpriseRoleLabel}}</view>
-    </view>
+    <!-- Compact enterprise card: enterprise-card component, certified members only. -->
+    <enterprise-card
+      wx:if="{{showEnterpriseCard}}"
+      id="enterprise-card"
+      size="compact"
+      enterprise="{{enterpriseCard.enterprise}}"
+      role="{{enterpriseCard.role}}"
+      bind:click="onEnterpriseTap"
+    />
 
     <!-- Function entries. -->
     <view class="card entries" id="entry-list">

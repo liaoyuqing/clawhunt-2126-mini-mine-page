@@ -1,0 +1,107 @@
+/* 企业卡片：默认尺寸与 compact 紧凑尺寸。 */
+.ec {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+  box-sizing: border-box;
+}
+
+/* 默认尺寸 */
+.ec--medium {
+  padding: 32rpx;
+}
+
+/* compact：更小的内边距与字号 */
+.ec--compact {
+  padding: 18rpx 24rpx;
+}
+
+.ec__logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14rpx;
+  background-color: #e6efff;
+  color: #0052d9;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0 2rpx;
+  box-sizing: border-box;
+  margin-right: 18rpx;
+}
+
+.ec--medium .ec__logo {
+  width: 88rpx;
+  height: 88rpx;
+  font-size: 32rpx;
+}
+
+.ec--compact .ec__logo {
+  width: 64rpx;
+  height: 64rpx;
+  font-size: 20rpx;
+}
+
+.ec__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ec__name {
+  font-weight: 600;
+  color: #1a1d24;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ec--medium .ec__name {
+  font-size: 32rpx;
+}
+
+.ec--compact .ec__name {
+  font-size: 27rpx;
+}
+
+.ec__meta {
+  margin-top: 4rpx;
+  color: #8a8f99;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ec--medium .ec__meta {
+  font-size: 24rpx;
+}
+
+.ec--compact .ec__meta {
+  font-size: 21rpx;
+}
+
+.ec__dot {
+  margin: 0 8rpx;
+}
+
+.ec__role {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  border-radius: 100rpx;
+  background-color: #e6efff;
+  color: #0052d9;
+}
+
+.ec--medium .ec__role {
+  padding: 8rpx 20rpx;
+  font-size: 24rpx;
+}
+
+.ec--compact .ec__role {
+  padding: 4rpx 14rpx;
+  font-size: 20rpx;
+}

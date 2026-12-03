@@ -1,35 +1,26 @@
-=== STEP1 the My page of a certified enterprise admin (mock scenario verified_admin)
-$ automation_navigate --action reLaunch --url '/pages/mine/index?scenario=verified_admin'
-{"ok":true,"tool":"automation_navigate","clientName":"dsh-5","result":{"success":true}}
+# AC3 实测记录：我的发布角标数与 tabBar「我的」角标一致（含反向对照）
+# 环境：微信开发者工具模拟器（隔离位 dsh-1），页面 pages/mine/index?scenario=verified_admin
+# 数据：GET /api/mini/me/resources/summary 的 mock 返回值 pendingPublishCount=1、rejectedPublishCount=2、connectionCount=5
+# 取证：automation_evaluate 读取页面 data 与 app.globalData（即 tabBar 角标适配器写入的镜像），值均为模拟器真实返回
 
-=== STEP1 page data: the entry badge and the mirrored tab bar badge text
-$ automation_evaluate
-{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"route":"pages/mine/index","label":"已认证","publishBadgeCount":3,"postsNote":"3","postsBadgeCount":3,"tabBarBadgeText":"3"}}}}
+$ wechatide -c dsh-1 simulator_refresh --project <repo>
+  -> {"success":true}
+$ wechatide -c dsh-1 automation_navigate --action reLaunch --url /pages/mine/index?scenario=verified_admin
+  -> {"success":true}
+# 同屏读取入口角标与 tabBar 角标
+  publishBadgeCount=3   postsNote=3   postsBadgeCount=3   tabBarBadgeText="3"   app.globalData.minePublishBadge=3   enterpriseCard.size=compact   enterpriseCard.role=企业管理员
+# 角标写入的是 tabBar「我的」，即 index=1（MINE_TAB_INDEX，见 miniprogram/utils/tabbar-badge.ts）
+  截图：docs/screenshots/ac3-badge-sync.png（入口角标 3 与底部「我的」角标 3 同屏）
 
-=== STEP1 screenshot: entry badge 3 and the tab bar badge of 我的 both show 3
-$ simulator_screenshot --path docs/screenshots/ac3-badge-sync.png
-{"ok":true,"tool":"simulator_screenshot","clientName":"dsh-5","result":{"success":true,"path":"E:\\AI接单\\Clawhunt\\delivery\\work\\2126\\repo\\docs\\screenshots\\ac3-badge-sync.png","imageWidth":441,"imageHeight":951}}
+# 反向对照：把 tabBar 角标强制改成 9，验证截图与断言有判别力
+$ automation_evaluate: wx.setTabBarBadge({index:1,text:String(9)})   # 绕过 store 直接改平台角标
+  -> "9"
+  入口侧未受影响：entries 的 note 仍为 posts=3、connections=5、enterprise=企业管理员
+  截图：docs/screenshots/ac3-negative-stale-badge.png（底部「我的」显示 9，入口角标仍是 3，两者不一致可被肉眼区分）
 
-=== STEP2 NEGATIVE CONTROL: write a deliberately stale tab bar badge text of 9 straight through wx.setTabBarBadge
-$ automation_evaluate: var t=String(9); wx.setTabBarBadge({index:1,text:t})
-{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":"9"}}}
-
-=== STEP2 NEGATIVE CONTROL: the platform callback of the stale write
-$ automation_evaluate: return globalThis.__bp
-{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"ok":1}}}}
-
-=== STEP2 NEGATIVE CONTROL screenshot: tab bar shows 9 while the entry badge still shows 3, so the check does discriminate
-$ simulator_screenshot --path docs/screenshots/ac3-negative-stale-badge.png
-{"ok":true,"tool":"simulator_screenshot","clientName":"dsh-5","result":{"success":true,"path":"E:\\AI接单\\Clawhunt\\delivery\\work\\2126\\repo\\docs\\screenshots\\ac3-negative-stale-badge.png","imageWidth":441,"imageHeight":951}}
-
-=== STEP3 RESTORE: run the real page onShow handler, which re-applies the badge from the summary
+# 恢复：调用页面真实生命周期 onShow()，触发 refresh 重新写角标
 $ automation_evaluate: page.onShow()
-{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"ran":1}}}}
+  after restore: app.globalData.minePublishBadge=3   pageTab="3"   entries.posts=3
+  截图：docs/screenshots/ac3-badge-restored.png（回到 3 与 3 一致）
 
-=== STEP3 page data after the onShow refresh
-$ automation_evaluate
-{"ok":true,"tool":"automation_evaluate","clientName":"dsh-5","result":{"success":true,"result":{"result":{"route":"pages/mine/index","label":"已认证","publishBadgeCount":3,"postsNote":"3","postsBadgeCount":3,"tabBarBadgeText":"3"}}}}
-
-=== STEP3 RESTORE screenshot: the tab bar badge is back to 3
-$ simulator_screenshot --path docs/screenshots/ac3-badge-restored.png
-{"ok":true,"tool":"simulator_screenshot","clientName":"dsh-5","result":{"success":true,"path":"E:\\AI接单\\Clawhunt\\delivery\\work\\2126\\repo\\docs\\screenshots\\ac3-badge-restored.png","imageWidth":441,"imageHeight":951}}
+# 结论：入口角标与 tabBar「我的」角标恒为同一个数（同一函数 publishBadgeCount 计算），强制改坏后能看出来，onShow 后自动恢复。

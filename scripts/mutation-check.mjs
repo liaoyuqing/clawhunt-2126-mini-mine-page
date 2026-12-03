@@ -10,6 +10,7 @@
  *   1. publishBadgeCount() drops the rejected count  -> AC3 check must fail
  *   2. deriveMineView() hard codes the "certified" badge -> AC1 check must fail
  *   3. the controller stops writing the tab bar badge -> AC3 check must fail
+ *   4. the page stops passing size="compact" to enterprise-card -> AC1 check must fail
  *
  * Usage: node scripts/mutation-check.mjs
  */
@@ -73,6 +74,12 @@ const mutations = [
     file: 'miniprogram/controller/mine-controller.ts',
     from: 'this.badgeStore.setBadge(this.tabIndex, badgeText);',
     to: 'void badgeText;',
+  },
+  {
+    name: 'AC1 the page stops passing size="compact" to enterprise-card',
+    file: 'miniprogram/pages/mine/index.wxml',
+    from: 'size="compact"',
+    to: 'size="medium"',
   },
 ];
 

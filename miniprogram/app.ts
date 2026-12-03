@@ -16,7 +16,13 @@ App({
   onLaunch() {
     tabBarStore.setAdapter({
       setBadge: (index: number, text: string) => {
-        wx.setTabBarBadge({ index, text });
+        // An empty text means "no badge": setTabBarBadge('') would leave a red dot on
+        // the tab, so the badge has to be removed instead.
+        if (text === '') {
+          wx.removeTabBarBadge({ index });
+        } else {
+          wx.setTabBarBadge({ index, text });
+        }
         this.globalData.minePublishBadge = text === '' ? 0 : Number(text);
       },
     });
