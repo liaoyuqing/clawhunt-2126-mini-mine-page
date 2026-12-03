@@ -18,7 +18,7 @@
 miniprogram/
   app.ts / app.json / app.wxss        应用入口，onLaunch 注入 tabBar 角标适配器
   pages/mine/index.{ts,json,wxml,wxss}  本单交付的「我的」tab 页
-  pages/home/index                      首页占位页（tabBar 第 1 项）
+  pages/home/index                      首页简化页（tabBar 第 1 项）
   pkg-member/auth/index                 认证申请页（含 mock 审核操作）
   pkg-member/posts|connections|profile|enterprise/index   四个功能入口落地页
   controller/mine-controller.ts         页面控制器：拉取契约、派生视图、写角标
@@ -154,4 +154,4 @@ node scripts/mutation-check.mjs     # 变异测试：3 处真实破坏，期望�
 - 两路上游接口均为 mock（`MockMineTransport`），未接入真实后端；契约类型已按 `types/mine.ts` 固化，替换传输实现即可对接。
 - 认证申请的提交/审核接口不在本单范围内，认证页用本地 mock 状态驱动状态流转。
 - 未提供真机录屏：微信开发者工具模拟器不支持导出视频，AC2 以单测 + 模拟器页面数据实测记录取证（见 `docs/checks/ac2-onshow.log`）。
-- 「我的对接」「个人资料」「我的发布」三个落地页为占位页，仅用于验证路由可达，业务内容不在本单范围内。
+- 「我的对接」「个人资料」「我的发布」三个落地页为简化页，仅用于验证路由可达，业务内容不在本单范围内。
